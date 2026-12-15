@@ -11,20 +11,21 @@
  */
 class Solution {
 public:
-    int solve(TreeNode* root, int & tilt){
+    int tilt = 0;
+
+    int solve(TreeNode* root){
         // base case
         if(root == NULL)    return 0;
 
-        int leftSum = solve(root->left, tilt);
-        int rightSum = solve(root->right, tilt);
+        int leftSum = solve(root->left);
+        int rightSum = solve(root->right);
 
         tilt += abs(leftSum - rightSum);
 
         return leftSum + rightSum + root->val;
     }
     int findTilt(TreeNode* root) {
-        int  tilt = 0;
-        solve(root, tilt);
+        solve(root);
         return tilt;
     }
 };

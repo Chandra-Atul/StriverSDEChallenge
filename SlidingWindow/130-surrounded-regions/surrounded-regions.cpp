@@ -40,14 +40,14 @@ public:
             }
         }
 
-        vector<vector<char>>ans(n, vector<char>(m, 'X'));
         int drow[] = {0, -1, 1, 0};
         int dcol[] = {1, 0, 0, -1};
 
         while(!q.empty()){
             int row = q.front().first;
             int col = q.front().second;
-            ans[row][col] = 'O';
+            v[row][col] = 'P';
+
             q.pop();
 
             for(int i=0;i<4;i++){
@@ -62,7 +62,15 @@ public:
             
         }
 
-        v = ans;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                if(v[i][j] == 'P'){
+                    v[i][j] = 'O';
+                }else{
+                    v[i][j] = 'X';
+                }
+            }
+        }
 
 
     }

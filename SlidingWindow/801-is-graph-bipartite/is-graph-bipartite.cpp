@@ -1,11 +1,11 @@
 class Solution {
 public:
-    bool dfs(int node, vector<vector<int>>&graph, vector<int>&color){
-        
+    bool dfs(int node, int col, vector<vector<int>>&graph, vector<int>&color){
+        color[node] = col;
+
         for(auto adjNode: graph[node]){
             if(color[adjNode] == -1){
-                color[adjNode] = !color[node];
-                if(dfs(adjNode, graph, color) == false) return false;
+                if(dfs(adjNode, !col, graph, color) == false) return false;
             }else if(color[adjNode] == color[node]) return false;
         }
 
@@ -17,7 +17,7 @@ public:
         for(int i=0;i<n;i++){
             if(color[i] == -1){
                 color[i] = 0;
-                if(dfs(i, graph, color) == false)   return false;
+                if(dfs(i, 0, graph, color) == false)   return false;
             }
         }
 
